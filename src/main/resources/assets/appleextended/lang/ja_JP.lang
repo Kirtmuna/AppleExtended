@@ -1,2 +1,5 @@
 itemGroup.applelib_tab=AppleLibs
 item.tile.train_model_block.name=車両ブロック
+key.appleextended.light=ヘッドライト ON/OFF
+key.appleextended.beam=ハイビーム/ロービーム切り替え
+key.categories.appleextended=AppleExtended

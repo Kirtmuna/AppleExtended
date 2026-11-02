@@ -25,12 +25,14 @@ import jp.apple.appleextended.render.item.CustomIconModelHandler;
 import jp.apple.appleextended.train.PlayerCameraCant;
 import jp.apple.appleextended.train.PlayerCameraTrain;
 import jp.apple.appleextended.train.SoundBlocker;
+import jp.apple.appleextended.train.render.TrainFrontLightRenderer;
 import jp.ngt.mcte.block.BlockMiniature;
 import jp.ngt.rtm.block.BlockCrossingGate;
 import jp.ngt.rtm.block.BlockLight;
 import jp.ngt.rtm.electric.BlockConnector;
 import jp.ngt.rtm.electric.BlockInsulator;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.relauncher.Side;
@@ -46,8 +48,12 @@ public class ClientProxy implements IProxy {
         MinecraftForge.EVENT_BUS.register(new BlockHighlightHandler());
         MinecraftForge.EVENT_BUS.register(new PlayerCameraTrain());
         MinecraftForge.EVENT_BUS.register(new PlayerCameraCant());
+        MinecraftForge.EVENT_BUS.register(new TrainFrontLightRenderer());
         MinecraftForge.EVENT_BUS.register(new AppleConfigButtonHandler());
         MinecraftForge.EVENT_BUS.register(new CustomIconModelHandler());
+
+        ClientRegistry.registerKeyBinding(TrainFrontLightRenderer.LIGHT_KEY);
+        ClientRegistry.registerKeyBinding(TrainFrontLightRenderer.BEAM_KEY);
 
         HighlightRegistry.register( //試しにやってみたけど別に需要ないなと後から気づいたコネクター
                 HighlightEntry.builder()
@@ -58,7 +64,7 @@ public class ClientProxy implements IProxy {
         );
         HighlightRegistry.register(
                 HighlightEntry.builder()
-                        .item(stack -> HighlightItemChecker.isInsulatorItem(stack)||HighlightItemChecker.isWireItem(stack))
+                        .item(stack -> HighlightItemChecker.isInsulatorItem(stack) || HighlightItemChecker.isWireItem(stack))
                         .block(block -> block instanceof BlockInsulator)
                         .color(0.0F, 1.0F, 0.0F)
                         .build()

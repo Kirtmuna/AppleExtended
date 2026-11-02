@@ -95,7 +95,9 @@ public enum TrainState {
         Destination(8, "destination", 0, 127),
         Announcement(9, "announcement", 0, 127),
         Role(10, "direction", 0, 2),
-        InteriorLight(11, "interior_light", 0, 2);
+        InteriorLight(11, "interior_light", 0, 2),
+        FrontLight(12, "front_light", 0, 1),
+        HighBeam(13, "high_beam", 0, 1);
 
         public final int id;
         public final String stateName;
