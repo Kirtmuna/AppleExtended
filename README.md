@@ -4,6 +4,12 @@
 
 [Minecraft](https://www.minecraft.net/ja-jp) | [forge1.12.2](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.12.2.html)
 
+# メンテナンス状況
+
+他プロジェクトへの注力に伴い、本リポジトリの更新は停止しています。<br>
+• 今後の更新: 機能追加・バグ修正・Issue/PR対応の予定はありません。<br>
+• 派生・再利用: LICENSE に準ずる範囲で、Forkや改変・派生開発など自由に行うことが可能。
+
 # 最新版のダウンロードは[こちら](https://github.com/ringo-1234/AppleExtended/releases/latest) から
 
 ## 追加機能は[こちら](https://github.com/ringo-1234/AppleExtended/wiki/Added-Features.ja)
